@@ -1,0 +1,63 @@
+# ==========================================================
+#  拔刀剑尸体自动清理  SlashBladeCleaner
+# ----------------------------------------------------------
+#  拔刀剑在玩家/怪物死亡时会把掉落的刀变成一个"刀挂台"实体
+#  (mods.flammpfeil.slashblade.entity.EntityBladeStand)。
+#  这种实体没有寿命、不会自然消失，长期堆积会卡服。
+#  本插件按"首次出现时间"计算寿命，到期后把刀掉在地上再删掉尸体。
+# ==========================================================
+
+# 多久检查一次（tick，20 tick = 1 秒）
+check-interval-ticks: 100
+
+# 一次检查最多清理多少具尸体（防止一次删太多造成卡顿）
+max-remove-per-check: 30
+
+# 尸体存活多少秒后清理
+# 首次出现时间会被记录在 stands.dat 里，重启服务器不会重新计时
+remove-after-seconds: 900
+
+# true  = 只清理"死亡掉落"产生的尸体（推荐，玩家自己摆放的刀挂台不受影响）
+# false = 所有刀挂台都按寿命清理
+only-death-drops: true
+
+# 清理时把尸体里的刀掉落出来（强烈建议保持 true，否则玩家的刀会消失）
+drop-blade: true
+
+# 取不出刀时是否仍然删除尸体
+# false = 安全优先，保留尸体并在后台报警（推荐）
+force-remove-without-drop: false
+
+# 掉出来的刀多少秒后自动消失；0 = 使用原版默认（约 5 分钟）
+dropped-blade-despawn-seconds: 0
+
+# 只在这些世界生效（留空 = 全部世界）
+worlds: []
+# 例如:
+# worlds:
+#   - world
+#   - world_nether
+
+# 排除的世界
+world-blacklist: []
+
+# 死亡点判定的时间窗（秒）与半径（格）
+# 尸体是在玩家/怪物死亡后由掉落的刀变成的，用它和死亡点做匹配
+death-match-seconds: 15
+death-match-radius: 4.0
+
+# 清理时提示附近多少格内的玩家（0 = 不提示）
+notify-radius: 8.0
+notify-message: "&7附近有一把&f拔刀剑&7的尸体已被清理，刀已掉落在地上。"
+
+# 要清理的实体类名，支持 * 通配符，简名（EntityBladeStand）也可以
+entity-classes:
+  - "mods.flammpfeil.slashblade.entity.EntityBladeStand"
+  # 如果还想顺手清理拔刀剑遗留的幻影剑/召唤刀，可以打开下面这些：
+  # - "mods.flammpfeil.slashblade.entity.EntitySummonedBlade"
+  # - "mods.flammpfeil.slashblade.entity.EntitySummonedSword"
+  # - "mods.flammpfeil.slashblade.entity.EntityPhantomSwordBase"
+  # - "mods.flammpfeil.slashblade.entity.EntityDrive"
+
+# 调试输出
+debug: false

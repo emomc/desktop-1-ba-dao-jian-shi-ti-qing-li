@@ -1,0 +1,16 @@
+name: SlashBladeCleaner
+main: com.sbclean.SlashBladeCleanerPlugin
+version: 1.0.0
+description: 自动清理拔刀剑(SlashBlade)死亡掉落的刀挂台"尸体"，避免长期堆积卡服。
+author: DSH
+load: POSTWORLD
+commands:
+  sbclean:
+    description: 拔刀剑尸体清理管理命令
+    usage: /sbclean <info|run|list|test|adopt|reload>
+    aliases: [bdc, bladeclean, qingli]
+    permission: sbclean.admin
+permissions:
+  sbclean.admin:
+    description: 允许使用拔刀剑尸体清理命令
+    default: op
